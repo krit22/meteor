@@ -117,7 +117,7 @@ const sky = (() => {
     if(!active) return
     guides.forEach((el,i)=>{
       const x=(.19+i*.305-yaw*span/(Math.PI*w))%1.22
-      const xx=x<-.1?x+1.22:x
+      const xx=x<0?x+1.22:x
       const y=h*([.34,.52,.24,.43][i]+tilt*.41)
       el.style.transform='translate('+xx*w+'px,'+y+'px)'
       el.hidden=xx<.045 || xx>.955 || y<78 || y>h-114 || time-heart<4
